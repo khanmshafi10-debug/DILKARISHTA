@@ -163,3 +163,133 @@
   scrollbar-width: none;
 }
 
+/* ========================================================
+   ✨ EXCITED & ULTRA-SMOOTH DROPDOWN ANIMATIONS & UI
+   ======================================================== */
+
+@keyframes dropdown-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes dropdown-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(198, 17, 98, 0.25), 0 12px 36px -10px rgba(198, 17, 98, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(234, 165, 82, 0.3), 0 16px 44px -8px rgba(198, 17, 98, 0.35);
+  }
+}
+
+@keyframes dropdown-badge-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+@keyframes ripple-wave {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-dropdown-glow {
+  animation: dropdown-glow-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-badge-bounce {
+  animation: dropdown-badge-bounce 2s ease-in-out infinite;
+}
+
+.animate-dropdown-shimmer {
+  background: linear-gradient(90deg, #C61162 0%, #EAA552 50%, #C61162 100%);
+  background-size: 200% auto;
+  animation: dropdown-shimmer 3s linear infinite;
+}
+
+/* Completely Hide Side Scrollbar across all browsers while keeping smooth scrolling fully active */
+html, body {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Custom Sleek Scrollbar for Internal Dropdown Menus if needed */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px !important;
+  display: block !important;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(246, 249, 252, 0.6);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(198, 17, 98, 0.25);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 17, 98, 0.55);
+}
+
+/* No-scrollbar utility class */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cinematic Depth & Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+

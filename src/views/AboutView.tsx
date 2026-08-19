@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { 
   ShieldCheck, 
   Heart, 
@@ -24,7 +25,12 @@ export const AboutView: React.FC<AboutViewProps> = ({
   onOpenGdprModal
 }) => {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16"
+    >
       {/* Hero Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
@@ -173,6 +179,6 @@ export const AboutView: React.FC<AboutViewProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

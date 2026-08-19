@@ -15,6 +15,7 @@ import { UpgradePlanModal } from './components/UpgradePlanModal';
 import { EmailSimulatorModal } from './components/EmailSimulatorModal';
 import { GdprCenterModal } from './components/GdprCenterModal';
 import { GdprCookieBanner } from './components/GdprCookieBanner';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { 
   Heart, 
   ShieldCheck, 
@@ -141,7 +142,7 @@ const MainAppContent: React.FC = () => {
       </main>
 
       {/* Comprehensive Matrimonial Footer matching Dil Ka Rishta */}
-      <footer className="bg-white text-[#303746] border-t border-[#F2F2F2] pt-16 pb-12">
+      <footer className="bg-white text-[#303746] border-t border-[#F2F2F2] pt-16 pb-20 lg:pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {/* Brand column */}
@@ -305,15 +306,26 @@ const MainAppContent: React.FC = () => {
         onOpenPreferences={() => setIsGdprModalOpen(true)}
       />
 
-      {/* Floating Scroll To Top Button */}
-      <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#C61162] hover:bg-[#9A0E4C] text-white shadow-xl hover:shadow-2xl shadow-[#C61162]/30 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer border border-white/20"
-        title="Scroll to Top"
-        aria-label="Scroll to top"
-      >
-        <ChevronUp className="w-6 h-6 stroke-[2.5]" />
-      </button>
+      {/* Native App-Style Mobile Bottom Navigation Bar (1-Tap Thumb Access) */}
+      <MobileBottomNav
+        currentView={currentView}
+        onNavigate={(view) => {
+          setCurrentView(view);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+
+      {/* Floating Scroll To Top Button for Non-Home Views */}
+      {currentView !== 'home' && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#C61162] hover:bg-[#9A0E4C] text-white shadow-xl hover:shadow-2xl shadow-[#C61162]/30 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer border border-white/20"
+          title="Scroll to Top"
+          aria-label="Scroll to top"
+        >
+          <ChevronUp className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
+        </button>
+      )}
     </div>
   );
 };

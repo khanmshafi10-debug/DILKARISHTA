@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { UserProfile } from '../types';
 import { useApp } from '../context/AppContext';
+import { AnimatedDropdown } from './AnimatedDropdown';
 import { 
   X, 
   Heart, 
@@ -163,6 +164,34 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
 
         {/* Modal Body with Scroll */}
         <div className="flex-1 overflow-y-auto">
+          {/* Romantic Universe Special Spotlight Banner */}
+          {profile.movieInspiration && (
+            <div className="px-6 pt-4 pb-2">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF7F9] via-[#FFF5EB] to-[#FAF7F9] border border-[#EAA552]/40 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#EAA552] to-[#E58D25] text-white flex items-center justify-center shadow-xs shrink-0">
+                    <Sparkles className="w-5 h-5 fill-white" />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[10px] font-extrabold bg-[#EAA552] text-[#303746] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                        Romantic Universe Profile Spotlight
+                      </span>
+                      <span className="text-xs font-bold text-[#C61162]">{profile.movieInspiration}</span>
+                    </div>
+                    <p className="text-xs text-[#303746]/80 mt-0.5 font-medium">
+                      Character Role: <span className="font-bold text-[#303746]">{profile.characterRole || 'Featured Lead'}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <span className="px-3 py-1 bg-white border border-[#EAA552]/40 text-[#C61162] text-xs font-bold rounded-xl shadow-2xs">
+                  Exclusive Verified Cast
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Top Hero Section with Gallery & Quick Summary */}
           <div className="p-6 bg-slate-50/70 border-b border-slate-200/80">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
@@ -172,6 +201,12 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   <img
                     src={profile.photos[activePhotoIdx]?.url || profile.photos[0]?.url}
                     alt={profile.name}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.onerror = null;
+                      target.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
+                    }}
                     className={`w-full h-full object-cover ${
                       isPhotoBlurred ? 'blur-md filter scale-110' : ''
                     }`}
@@ -204,7 +239,17 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                           activePhotoIdx === idx ? 'border-rose-600 scale-105' : 'border-transparent opacity-70 hover:opacity-100'
                         }`}
                       >
-                        <img src={ph.url} alt="" className="w-full h-full object-cover" />
+                        <img 
+                          src={ph.url} 
+                          alt="" 
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.onerror = null;
+                            target.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
+                          }}
+                          className="w-full h-full object-cover" 
+                        />
                       </button>
                     ))}
                   </div>
@@ -569,18 +614,19 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
 
               <form onSubmit={handleReportSubmit} className="space-y-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Reason for Report</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Reason for Report *"
                     value={reportReason}
-                    onChange={(e) => setReportReason(e.target.value)}
-                    className="w-full text-xs p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="fake_profile">Fake Profile or Impersonation</option>
-                    <option value="inappropriate_photo">Inappropriate / Copyrighted Photo</option>
-                    <option value="scam_solicitation">Financial Scam or Solicitation</option>
-                    <option value="harassment">Offensive Behavior</option>
-                    <option value="misleading_info">Inaccurate Marital / Education Information</option>
-                  </select>
+                    onChange={(val) => setReportReason(val)}
+                    options={[
+                      { value: 'fake_profile', label: 'Fake Profile or Impersonation', badge: 'High Priority' },
+                      { value: 'inappropriate_photo', label: 'Inappropriate / Copyrighted Photo' },
+                      { value: 'scam_solicitation', label: 'Financial Scam or Solicitation', badge: 'Fraud' },
+                      { value: 'harassment', label: 'Offensive Behavior' },
+                      { value: 'misleading_info', label: 'Inaccurate Marital / Education Information' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div>

@@ -13,7 +13,8 @@ import {
   X, 
   Filter,
   ArrowUpDown,
-  Heart
+  Heart,
+  MapPin
 } from 'lucide-react';
 
 interface MatchesViewProps {
@@ -177,10 +178,11 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
         <AnimatedDropdown
           value={searchFilters.sect}
           onChange={(val) => setSearchFilters(prev => ({ ...prev, sect: val }))}
+          icon={Sparkles}
           options={[
             { value: 'all', label: 'All Sects / Open' },
             { value: 'Sunni', label: 'Sunni' },
-            { value: 'Hanafi', label: 'Sunni / Hanafi' },
+            { value: 'Hanafi', label: 'Sunni / Hanafi', badge: 'Major' },
             { value: 'Shia', label: 'Shia' },
             { value: 'Ahle Hadith', label: 'Ahle Hadith' }
           ]}
@@ -194,6 +196,7 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
         <AnimatedDropdown
           value={searchFilters.maritalStatus}
           onChange={(val) => setSearchFilters(prev => ({ ...prev, maritalStatus: val }))}
+          icon={Heart}
           options={[
             { value: 'all', label: 'Does not matter' },
             { value: 'never_married', label: 'Never Married', badge: 'Single' },
@@ -217,9 +220,9 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
             { value: 'Islamabad', label: 'Islamabad', badge: 'PK' },
             { value: 'Karachi', label: 'Karachi', badge: 'PK' },
             { value: 'Rawalpindi', label: 'Rawalpindi', badge: 'PK' },
-            { value: 'Dubai', label: 'Dubai, UAE', badge: 'UAE' },
-            { value: 'London', label: 'London, UK', badge: 'UK' },
-            { value: 'Dallas', label: 'Dallas, USA', badge: 'USA' }
+            { value: 'Dubai', label: 'Dubai, UAE', badge: 'UAE', celebrate: true },
+            { value: 'London', label: 'London, UK', badge: 'UK', celebrate: true },
+            { value: 'Dallas', label: 'Dallas, USA', badge: 'USA', celebrate: true }
           ]}
           size="sm"
         />
@@ -233,7 +236,7 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
           value={searchFilters.caste === 'all' ? '' : searchFilters.caste}
           onChange={(e) => setSearchFilters(prev => ({ ...prev, caste: e.target.value || 'all' }))}
           placeholder="e.g. Khan, Malik, Syed..."
-          className="w-full border border-[#F2F2F2] rounded-lg px-3 py-2 text-xs bg-[#F6F9FC] text-[#303746] outline-none focus:ring-2 focus:ring-[#C61162]/20 focus:bg-white"
+          className="w-full border border-[#F2F2F2] rounded-xl px-3 py-2 text-xs bg-[#F6F9FC] text-[#303746] outline-none focus:ring-2 focus:ring-[#C61162]/20 focus:bg-white transition-all shadow-xs"
         />
       </div>
 
@@ -243,14 +246,15 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
         <AnimatedDropdown
           value={searchFilters.castFilter || 'all'}
           onChange={(val) => setSearchFilters(prev => ({ ...prev, castFilter: val }))}
+          icon={Sparkles}
           options={[
             { value: 'all', label: 'All Candidates' },
-            { value: 'all_romantic_casts', label: '✨ All Romantic Movie & Book Casts' },
-            { value: 'off_campus', label: '🏒 Off-Campus Series (The Deal / Briar U)' },
-            { value: 'my_fault', label: '🏎️ My Fault / Culpa Mía (Nick & Noah)' },
-            { value: 'maxton_hall', label: '👑 Maxton Hall (James & Ruby)' },
-            { value: 'through_my_window', label: '💫 Through My Window (Ares & Raquel)' },
-            { value: 'romantic_movies', label: '🎬 Summer I Turned Pretty & Movie Leads' }
+            { value: 'all_romantic_casts', label: '✨ All Romantic Movie & Book Casts', badge: 'VIP Trending', celebrate: true },
+            { value: 'off_campus', label: '🏒 Off-Campus Series (The Deal / Briar U)', badge: 'Trending', celebrate: true },
+            { value: 'my_fault', label: '🏎️ My Fault / Culpa Mía (Nick & Noah)', badge: 'Hot', celebrate: true },
+            { value: 'maxton_hall', label: '👑 Maxton Hall (James & Ruby)', badge: 'VIP', celebrate: true },
+            { value: 'through_my_window', label: '💫 Through My Window (Ares & Raquel)', celebrate: true },
+            { value: 'romantic_movies', label: '🎬 Summer I Turned Pretty & Movie Leads', badge: 'Popular', celebrate: true }
           ]}
           size="sm"
         />
@@ -277,7 +281,12 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
+    >
       {/* Top Banner & Quick Filter Strip */}
       <section className="bg-white p-6 rounded-2xl border border-[#F2F2F2] shadow-sm">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
@@ -343,10 +352,11 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
             <AnimatedDropdown
               value={searchFilters.sect}
               onChange={(val) => setSearchFilters(prev => ({ ...prev, sect: val }))}
+              icon={Sparkles}
               options={[
                 { value: 'all', label: 'All Sects / Open' },
                 { value: 'Sunni', label: 'Sunni' },
-                { value: 'Hanafi', label: 'Sunni / Hanafi' },
+                { value: 'Hanafi', label: 'Sunni / Hanafi', badge: 'Major' },
                 { value: 'Shia', label: 'Shia' },
                 { value: 'Ahle Hadith', label: 'Ahle Hadith' }
               ]}
@@ -360,13 +370,14 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
               value={searchFilters.city}
               onChange={(val) => setSearchFilters(prev => ({ ...prev, city: val }))}
               searchable={true}
+              icon={MapPin}
               options={[
                 { value: 'all', label: 'Does not matter' },
                 { value: 'Lahore', label: 'Lahore', badge: 'PK' },
                 { value: 'Islamabad', label: 'Islamabad', badge: 'PK' },
                 { value: 'Karachi', label: 'Karachi', badge: 'PK' },
-                { value: 'Dubai', label: 'Dubai, UAE', badge: 'UAE' },
-                { value: 'London', label: 'London, UK', badge: 'UK' }
+                { value: 'Dubai', label: 'Dubai, UAE', badge: 'UAE', celebrate: true },
+                { value: 'London', label: 'London, UK', badge: 'UK', celebrate: true }
               ]}
               size="sm"
             />
@@ -483,6 +494,6 @@ export const MatchesView: React.FC<MatchesViewProps> = ({
           </div>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 };

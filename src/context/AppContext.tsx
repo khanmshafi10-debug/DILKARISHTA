@@ -106,11 +106,19 @@ function safeLoadStorage<T>(key: string, fallback: T): T {
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Load saved state or default
   const [currentUser, setCurrentUser] = useState<UserProfile>(() => {
-    return safeLoadStorage('dkr_current_user', CURRENT_LOGGED_IN_USER);
+    return safeLoadStorage('dkr_current_user_v5', CURRENT_LOGGED_IN_USER);
   });
 
   const [profiles, setProfiles] = useState<UserProfile[]>(() => {
-    return safeLoadStorage('dkr_profiles', INITIAL_PROFILES);
+    const saved = safeLoadStorage<UserProfile[] | null>('dkr_profiles_v5', null);
+    if (!saved) {
+      localStorage.setItem('dkr_profiles_v5', JSON.stringify(INITIAL_PROFILES));
+      return INITIAL_PROFILES;
+    }
+    // Merge latest INITIAL_PROFILES with any user-created custom profiles
+    const initialMap = new Map(INITIAL_PROFILES.map(p => [p.id, p]));
+    const userCreated = saved.filter(p => !initialMap.has(p.id));
+    return [...INITIAL_PROFILES, ...userCreated];
   });
 
   const [proposals, setProposals] = useState<RishtaProposal[]>(() => {

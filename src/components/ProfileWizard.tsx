@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { UserProfile, PhotoPrivacy } from '../types';
 import { useApp } from '../context/AppContext';
+import { AnimatedDropdown } from './AnimatedDropdown';
 import { 
   X, 
   Check, 
@@ -166,31 +167,33 @@ export const ProfileWizard: React.FC<ProfileWizardProps> = ({ isOpen = true, onC
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Profile Created By *</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Profile Created By *"
                     value={formData.createdFor}
-                    onChange={(e) => handleInputChange('createdFor', e.target.value)}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="self">Self (Candidate)</option>
-                    <option value="son">Parents for Son</option>
-                    <option value="daughter">Parents for Daughter</option>
-                    <option value="brother">Brother</option>
-                    <option value="sister">Sister</option>
-                    <option value="relative">Relative / Guardian</option>
-                  </select>
+                    onChange={(val) => handleInputChange('createdFor', val)}
+                    options={[
+                      { value: 'self', label: 'Self (Candidate)', badge: 'Direct' },
+                      { value: 'son', label: 'Parents for Son', badge: 'Family' },
+                      { value: 'daughter', label: 'Parents for Daughter', badge: 'Family' },
+                      { value: 'brother', label: 'Brother', badge: 'Sibling' },
+                      { value: 'sister', label: 'Sister', badge: 'Sibling' },
+                      { value: 'relative', label: 'Relative / Guardian' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Gender *</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Gender *"
                     value={formData.gender}
-                    onChange={(e) => handleInputChange('gender', e.target.value)}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="male">Male (Groom)</option>
-                    <option value="female">Female (Bride)</option>
-                  </select>
+                    onChange={(val) => handleInputChange('gender', val)}
+                    options={[
+                      { value: 'male', label: 'Male (Groom)' },
+                      { value: 'female', label: 'Female (Bride)' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div>
@@ -217,17 +220,18 @@ export const ProfileWizard: React.FC<ProfileWizardProps> = ({ isOpen = true, onC
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Marital Status *</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Marital Status *"
                     value={formData.maritalStatus}
-                    onChange={(e) => handleInputChange('maritalStatus', e.target.value)}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="never_married">Never Married</option>
-                    <option value="divorced">Divorced</option>
-                    <option value="widowed">Widowed</option>
-                    <option value="annulled">Annulled</option>
-                  </select>
+                    onChange={(val) => handleInputChange('maritalStatus', val)}
+                    options={[
+                      { value: 'never_married', label: 'Never Married', badge: 'Single' },
+                      { value: 'divorced', label: 'Divorced' },
+                      { value: 'widowed', label: 'Widowed' },
+                      { value: 'annulled', label: 'Annulled' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div>
@@ -313,19 +317,20 @@ export const ProfileWizard: React.FC<ProfileWizardProps> = ({ isOpen = true, onC
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Employment Sector *</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Employment Sector *"
                     value={formData.employedIn}
-                    onChange={(e) => handleInputChange('employedIn', e.target.value)}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="private_company">Private Corporate Sector</option>
-                    <option value="government">Government / Civil Bureaucracy / CSS</option>
-                    <option value="business_owner">Business Owner / Industrialist</option>
-                    <option value="self_employed">Self Employed / Consultant / Doctor</option>
-                    <option value="defense">Armed Forces / Defense</option>
-                    <option value="not_working">Homemaker / Not Working</option>
-                  </select>
+                    onChange={(val) => handleInputChange('employedIn', val)}
+                    options={[
+                      { value: 'private_company', label: 'Private Corporate Sector' },
+                      { value: 'government', label: 'Government / Civil Bureaucracy / CSS', badge: 'CSS' },
+                      { value: 'business_owner', label: 'Business Owner / Industrialist', badge: 'Business' },
+                      { value: 'self_employed', label: 'Self Employed / Consultant / Doctor' },
+                      { value: 'defense', label: 'Armed Forces / Defense', badge: 'Forces' },
+                      { value: 'not_working', label: 'Homemaker / Not Working' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div>
@@ -413,24 +418,26 @@ export const ProfileWizard: React.FC<ProfileWizardProps> = ({ isOpen = true, onC
                 <div>
                   <label className="text-xs font-semibold text-slate-700 block mb-1">Family Setup & Values</label>
                   <div className="grid grid-cols-2 gap-2">
-                    <select
+                    <AnimatedDropdown
                       value={formData.familyDetails.familyType}
-                      onChange={(e) => handleFamilyChange('familyType', e.target.value)}
-                      className="text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                    >
-                      <option value="nuclear">Nuclear Family</option>
-                      <option value="joint">Joint Family</option>
-                    </select>
-                    <select
+                      onChange={(val) => handleFamilyChange('familyType', val)}
+                      options={[
+                        { value: 'nuclear', label: 'Nuclear Family' },
+                        { value: 'joint', label: 'Joint Family' }
+                      ]}
+                      size="sm"
+                    />
+                    <AnimatedDropdown
                       value={formData.familyDetails.familyValues}
-                      onChange={(e) => handleFamilyChange('familyValues', e.target.value)}
-                      className="text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                    >
-                      <option value="moderate">Moderate Values</option>
-                      <option value="traditional">Traditional Values</option>
-                      <option value="religious">Religious Values</option>
-                      <option value="liberal">Liberal Values</option>
-                    </select>
+                      onChange={(val) => handleFamilyChange('familyValues', val)}
+                      options={[
+                        { value: 'moderate', label: 'Moderate Values' },
+                        { value: 'traditional', label: 'Traditional Values' },
+                        { value: 'religious', label: 'Religious Values' },
+                        { value: 'liberal', label: 'Liberal Values' }
+                      ]}
+                      size="sm"
+                    />
                   </div>
                 </div>
 
@@ -473,43 +480,46 @@ export const ProfileWizard: React.FC<ProfileWizardProps> = ({ isOpen = true, onC
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Religious Practice *</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Religious Practice *"
                     value={formData.religiousPractice}
-                    onChange={(e) => handleInputChange('religiousPractice', e.target.value)}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="practicing">Practicing (Prays regularly)</option>
-                    <option value="very_practicing">Very Practicing (Strict Sunnah)</option>
-                    <option value="moderate">Moderate Muslim</option>
-                    <option value="spiritual">Spiritual</option>
-                  </select>
+                    onChange={(val) => handleInputChange('religiousPractice', val)}
+                    options={[
+                      { value: 'practicing', label: 'Practicing (Prays regularly)', badge: 'Deen' },
+                      { value: 'very_practicing', label: 'Very Practicing (Strict Sunnah)', badge: 'Sunnah' },
+                      { value: 'moderate', label: 'Moderate Muslim' },
+                      { value: 'spiritual', label: 'Spiritual' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Diet Preference</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Diet Preference"
                     value={formData.diet}
-                    onChange={(e) => handleInputChange('diet', e.target.value)}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="halal_only">Strictly Halal Only</option>
-                    <option value="non_vegetarian">Non-Vegetarian</option>
-                    <option value="vegetarian">Vegetarian</option>
-                  </select>
+                    onChange={(val) => handleInputChange('diet', val)}
+                    options={[
+                      { value: 'halal_only', label: 'Strictly Halal Only', badge: '100% Halal' },
+                      { value: 'non_vegetarian', label: 'Non-Vegetarian' },
+                      { value: 'vegetarian', label: 'Vegetarian' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Smoking Habit</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Smoking Habit"
                     value={formData.smoking}
-                    onChange={(e) => handleInputChange('smoking', e.target.value)}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="no">Non-Smoker</option>
-                    <option value="occasionally">Occasionally</option>
-                    <option value="yes">Smoker</option>
-                  </select>
+                    onChange={(val) => handleInputChange('smoking', val)}
+                    options={[
+                      { value: 'no', label: 'Non-Smoker', badge: 'Clean' },
+                      { value: 'occasionally', label: 'Occasionally' },
+                      { value: 'yes', label: 'Smoker' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
               </div>
 
@@ -564,15 +574,16 @@ export const ProfileWizard: React.FC<ProfileWizardProps> = ({ isOpen = true, onC
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Open to Relocation?</label>
-                  <select
+                  <AnimatedDropdown
+                    label="Open to Relocation?"
                     value={formData.partnerPreferences.willingToRelocate ? 'yes' : 'no'}
-                    onChange={(e) => handlePartnerPrefChange('willingToRelocate', e.target.value === 'yes')}
-                    className="w-full text-xs p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  >
-                    <option value="yes">Yes, Willing to Relocate Nationally / Abroad</option>
-                    <option value="no">Prefers to Settle in Current City</option>
-                  </select>
+                    onChange={(val) => handlePartnerPrefChange('willingToRelocate', val === 'yes')}
+                    options={[
+                      { value: 'yes', label: 'Yes, Willing to Relocate Nationally / Abroad', badge: 'Flexible' },
+                      { value: 'no', label: 'Prefers to Settle in Current City' }
+                    ]}
+                    size="sm"
+                  />
                 </div>
 
                 <div className="sm:col-span-2">

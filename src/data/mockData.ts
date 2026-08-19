@@ -44,14 +44,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-garrett-1',
-        url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Garrett Graham - 4K Portrait'
       },
       {
         id: 'p-garrett-2',
-        url: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'Training session'
@@ -138,14 +138,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-hannah-1',
-        url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Acoustic studio portrait'
+        caption: 'Hannah Wells (Ella Bright) - 4K Portrait'
       },
       {
         id: 'p-hannah-2',
-        url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'Campus auditorium'
@@ -159,7 +159,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'off_campus',
-    movieInspiration: 'Off-Campus (The Deal) - Hannah Wells',
+    movieInspiration: 'Off-Campus (The Deal) - Hannah Wells (Ella Bright)',
     characterRole: 'Vocalist, Songwriter & Honors Scholar',
     familyDetails: {
       familyType: 'nuclear',
@@ -232,14 +232,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-allie-1',
-        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Theatre portrait'
+        caption: 'Allie Hayes - 4K Portrait'
       },
       {
         id: 'p-allie-2',
-        url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'Boston arts district'
@@ -326,14 +326,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-dean-1',
-        url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Dean Di Laurentis - 4K Portrait'
       },
       {
         id: 'p-dean-2',
-        url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'Boston waterfront'
@@ -420,10 +420,10 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-justin-1',
-        url: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Campus portrait'
+        caption: 'Justin Kohl - 4K Portrait'
       }
     ],
     photoPrivacy: 'public',
@@ -507,10 +507,17 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-logan-1',
-        url: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Briar athletic portrait'
+        caption: 'John Logan - 4K Portrait'
+      },
+      {
+        id: 'p-logan-2',
+        url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1600&q=95',
+        isPrimary: false,
+        isApproved: true,
+        caption: 'Training arena'
       }
     ],
     photoPrivacy: 'public',
@@ -594,17 +601,17 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-nick-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Festival_de_M%C3%A1laga_2024_-_Gabriel_Guevara_%28cropped%29.jpg',
+        url: 'https://images.unsplash.com/photo-1600486913747-55e5470d6f40?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Nick Leister - 4K Portrait'
       },
       {
         id: 'p-nick-2',
-        url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
-        caption: 'Coastal drive Marbella'
+        caption: 'Marbella coastal estate'
       }
     ],
     photoPrivacy: 'public',
@@ -615,7 +622,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'my_fault',
-    movieInspiration: 'My Fault (Culpa Mía) & Your Fault - Gabriel Guevara',
+    movieInspiration: 'My Fault (Culpa Mía) - Nick Leister',
     characterRole: 'Corporate Law Associate & Motorsports Consultant',
     familyDetails: {
       familyType: 'nuclear',
@@ -688,14 +695,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-noah-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Photo_de_l%27actrice_espagnole_Nicole_Wallace_pour_Wikipedia.jpg',
+        url: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Noah Morgan - 4K Portrait'
       },
       {
         id: 'p-noah-2',
-        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'University garden library'
@@ -709,7 +716,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'my_fault',
-    movieInspiration: 'My Fault (Culpa Mía) - Nicole Wallace',
+    movieInspiration: 'My Fault (Culpa Mía) - Noah Morgan',
     characterRole: 'Psychology Researcher & Youth Counselor',
     familyDetails: {
       familyType: 'nuclear',
@@ -782,14 +789,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-james-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Damian_Hardung_Cannes_2019.jpg',
+        url: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'James Beaufort - 4K Portrait'
       },
       {
         id: 'p-james-2',
-        url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'London Mayfair gala'
@@ -803,7 +810,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'maxton_hall',
-    movieInspiration: 'Maxton Hall: The World Between Us - Damian Hardung',
+    movieInspiration: 'Maxton Hall - James Beaufort',
     characterRole: 'Oxford PPE Scholar & Fashion Enterprise Director',
     familyDetails: {
       familyType: 'nuclear',
@@ -876,14 +883,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-ruby-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Harriet_Herbig-Matten_at_Film_Festival_Cologne_2022.jpg',
+        url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Ruby Bell - 4K Portrait'
       },
       {
         id: 'p-ruby-2',
-        url: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'Oxford St John\'s library courtyard'
@@ -897,7 +904,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'maxton_hall',
-    movieInspiration: 'Maxton Hall - Harriet Herbig-Matten',
+    movieInspiration: 'Maxton Hall - Ruby Bell',
     characterRole: 'Academic Scholar & Event Committee Head',
     familyDetails: {
       familyType: 'nuclear',
@@ -970,17 +977,17 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-ares-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/e/ee/Julio_Pe%C3%B1a_Fern%C3%A1ndez_%282023%29.jpg',
+        url: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Ares Hidalgo - 4K Portrait'
       },
       {
         id: 'p-ares-2',
-        url: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
-        caption: 'Barcelona coastal estate portrait'
+        caption: 'Barcelona coastal estate'
       }
     ],
     photoPrivacy: 'public',
@@ -991,7 +998,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'through_my_window',
-    movieInspiration: 'Through My Window (A Través de mi Ventana) - Julio Peña',
+    movieInspiration: 'Through My Window - Ares Hidalgo',
     characterRole: 'Maritime Enterprise Heir & Pre-Med Scholar',
     familyDetails: {
       familyType: 'nuclear',
@@ -1064,14 +1071,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-raquel-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Clara_Galle_2022.jpg',
+        url: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Raquel Mendoza - 4K Portrait'
       },
       {
         id: 'p-raquel-2',
-        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'Barcelona rooftop author session'
@@ -1085,7 +1092,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'through_my_window',
-    movieInspiration: 'Through My Window - Clara Galle',
+    movieInspiration: 'Through My Window - Raquel Mendoza',
     characterRole: 'Published Author & Editorial Specialist',
     familyDetails: {
       familyType: 'nuclear',
@@ -1158,14 +1165,14 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-conrad-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Christopher_Briney_in_2024.jpg',
+        url: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Conrad Fisher - 4K Portrait'
       },
       {
         id: 'p-conrad-2',
-        url: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
         caption: 'Cousins Beach coastal sunset'
@@ -1179,7 +1186,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'romantic_movies',
-    movieInspiration: 'The Summer I Turned Pretty - Christopher Briney',
+    movieInspiration: 'The Summer I Turned Pretty - Conrad Fisher',
     characterRole: 'Pre-Med Resident & Biomedical Researcher',
     familyDetails: {
       familyType: 'nuclear',
@@ -1252,17 +1259,17 @@ export const INITIAL_PROFILES: UserProfile[] = [
     photos: [
       {
         id: 'p-hayes-1',
-        url: 'https://upload.wikimedia.org/wikipedia/commons/0/09/Nicholas_Galitzine_at_TIFF_2019.jpg',
+        url: 'https://images.unsplash.com/photo-1480429370139-e0132c086e2a?auto=format&fit=crop&w=1600&q=95',
         isPrimary: true,
         isApproved: true,
-        caption: 'Portrait'
+        caption: 'Hayes Campbell - 4K Portrait'
       },
       {
         id: 'p-hayes-2',
-        url: 'https://images.unsplash.com/photo-1480429370139-e0132c086e2a?auto=format&fit=crop&w=900&q=80',
+        url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1600&q=95',
         isPrimary: false,
         isApproved: true,
-        caption: 'London acoustic studio portrait'
+        caption: 'London acoustic studio'
       }
     ],
     photoPrivacy: 'public',
@@ -1273,7 +1280,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
     phoneVerified: true,
     inPersonVerified: true,
     castCategory: 'romantic_movies',
-    movieInspiration: 'The Idea of You & RWRB - Nicholas Galitzine',
+    movieInspiration: 'The Idea of You - Hayes Campbell',
     characterRole: 'Lead Vocalist, Composer & Music Producer',
     familyDetails: {
       familyType: 'nuclear',
@@ -1988,52 +1995,52 @@ export const INITIAL_PROFILES: UserProfile[] = [
 
 export const CURRENT_LOGGED_IN_USER: UserProfile = {
   id: 'user-my-profile',
-  email: 'khanmshafi10@gmail.com',
-  phone: '+92 300 1234567',
-  name: 'Muhammad Shafi Khan',
-  gender: 'male',
-  age: 28,
-  dateOfBirth: '1997-06-15',
+  email: 'elle.bright@briar-arts.edu',
+  phone: '+1 617 749 0182',
+  name: 'Elle Bright',
+  gender: 'female',
+  age: 22,
+  dateOfBirth: '2003-02-18',
   createdFor: 'self',
   maritalStatus: 'never_married',
-  religion: 'Islam',
-  sect: 'Sunni / Hanafi',
-  caste: 'Khan / Yousafzai',
-  motherTongue: 'Urdu / Pashto',
-  religiousPractice: 'practicing',
-  height: "5 ft 10 in (178 cm)",
+  religion: 'Spiritual / Interfaith Respect',
+  sect: 'Open',
+  caste: 'Bright Heritage',
+  motherTongue: 'English',
+  religiousPractice: 'moderate',
+  height: "5 ft 5 in (165 cm)",
   complexion: 'Fair',
-  diet: 'halal_only',
+  diet: 'vegetarian',
   smoking: 'no',
-  bodyType: 'athletic',
-  city: 'Lahore',
-  state: 'Punjab',
-  country: 'Pakistan',
-  citizenship: 'Pakistani',
+  bodyType: 'slim',
+  city: 'Boston / New York',
+  state: 'Massachusetts',
+  country: 'United States',
+  citizenship: 'American',
   residencyStatus: 'citizen',
-  highestEducation: 'M.S. in Computer Science / Software Engineering',
-  educationInstitute: 'National University of Sciences & Technology (NUST)',
-  occupation: 'Senior Full-Stack Cloud Architect',
-  employedIn: 'private_company',
-  companyName: 'Global Cloud Systems',
-  annualIncome: 'PKR 45 - 60 Lakhs ($20,000 USD)',
-  aboutMe: 'Assalam-o-Alaikum! I am a tech professional who appreciates a balanced lifestyle grounded in faith, integrity, and warmth. I value continuous self-learning, spending time with family, exploring scenic mountain treks, and volunteering. Looking for a kind, educated, and pious partner with similar family values.',
-  aboutFamily: 'A well-educated, close-knit family based in DHA Lahore. Father is a retired Senior Executive at State Bank of Pakistan. Mother is a retired college professor. 1 sister (married, physician in Karachi) and 1 brother (graduating from LUMS).',
-  hobbies: ['Mountain Trekking', 'Web Tech', 'Islamic History', 'Coffee Brewing', 'Badminton'],
+  highestEducation: 'B.A. in Vocal Performance & Creative Arts',
+  educationInstitute: 'Briar University School of Fine Arts',
+  occupation: 'Vocal Artist, Songwriter & Creative Director',
+  employedIn: 'self_employed',
+  companyName: 'Bright Vocal Studio & Recording Group',
+  annualIncome: '$75,000 USD',
+  aboutMe: 'Passionate singer-songwriter, honors scholar at Briar, and creative spirit. I love acoustic jam sessions, late-night diner runs, songwriting, and genuine conversations over black coffee. Looking for someone with a loyal heart, sharp wit, and mutual dedication.',
+  aboutFamily: 'Close-knit, supportive family who always encouraged my musical pursuits and creative aspirations.',
+  hobbies: ['Acoustic Guitar & Vocals', 'Songwriting', 'Classic Literature', 'Baking Cinnamon Rolls', 'Concerts'],
   photos: [
     {
       id: 'my-p-1',
-      url: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=700&q=80',
+      url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=95',
       isPrimary: true,
       isApproved: true,
-      caption: 'Main Profile Photo'
+      caption: 'Elle Bright - 4K Portrait'
     },
     {
       id: 'my-p-2',
-      url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80',
+      url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=95',
       isPrimary: false,
       isApproved: true,
-      caption: 'Formal Occasion'
+      caption: 'Studio session'
     }
   ],
   photoPrivacy: 'public',
@@ -2046,27 +2053,27 @@ export const CURRENT_LOGGED_IN_USER: UserProfile = {
   familyDetails: {
     familyType: 'nuclear',
     familyValues: 'moderate',
-    fatherOccupation: 'Retired Senior Officer (State Bank of Pakistan)',
-    motherOccupation: 'Retired College Professor (English Literature)',
-    brothers: 1,
+    fatherOccupation: 'College History Professor',
+    motherOccupation: 'Public Arts Foundation Director',
+    brothers: 0,
     marriedBrothers: 0,
     sisters: 1,
-    marriedSisters: 1,
-    familyOriginCity: 'Lahore / Peshawar',
+    marriedSisters: 0,
+    familyOriginCity: 'Boston, MA',
     financialStatus: 'upper_middle'
   },
   partnerPreferences: {
-    ageRange: [22, 28],
-    heightRange: ["5 ft 3 in", "5 ft 8 in"],
+    ageRange: [22, 30],
+    heightRange: ["5 ft 10 in", "6 ft 4 in"],
     maritalStatus: ['never_married'],
-    religions: ['Islam'],
-    sects: ['Sunni / Hanafi', 'Sunni'],
-    castes: ['Open to all respectable families', 'Khan', 'Malik', 'Syed', 'Sheikh'],
-    educationLevels: ['Bachelors', 'Masters', 'Doctorate / Medical (MBBS/MD)'],
-    professions: ['Doctor / Healthcare', 'Software / IT', 'Academic / Teacher', 'Finance / Banking', 'Designer'],
-    cities: ['Lahore', 'Islamabad', 'Karachi', 'Overseas'],
-    countries: ['Pakistan', 'United Arab Emirates', 'United Kingdom', 'Canada'],
-    dietaryPreferences: ['halal_only'],
+    religions: ['Open to all faiths'],
+    sects: ['Open'],
+    castes: ['Open to all respectable families'],
+    educationLevels: ['Bachelors', 'Masters', 'Law', 'Medicine'],
+    professions: ['Athlete / Sports', 'Lawyer', 'Doctor / Healthcare', 'Music / Arts', 'Finance / Banking'],
+    cities: ['Boston', 'New York', 'Los Angeles', 'London', 'Dubai'],
+    countries: ['United States', 'Canada', 'United Kingdom', 'United Arab Emirates'],
+    dietaryPreferences: ['halal_only', 'vegetarian', 'non_vegetarian'],
     willingToRelocate: true
   },
   subscriptionTier: 'diamond',
