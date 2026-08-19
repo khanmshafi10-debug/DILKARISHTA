@@ -1,0 +1,6 @@
+{
+  "name": "Dil Ka Rishta - Verified Matrimonial Platform",
+  "description": "A trusted, highly secure matrimonial web application featuring verified profiles, advanced multi-filters, encrypted direct messaging, photo privacy controls, subscription plans, GDPR privacy compliance, and a comprehensive admin moderation suite.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

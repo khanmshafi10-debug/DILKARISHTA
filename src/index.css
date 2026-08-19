@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Primary Colors */
+  --primary: #C61162;           /* Main Crimson Pink (Buttons, Active Links, Highlights) */
+  --primary-hover: #9A0E4C;     /* Darker Crimson (Primary Hover State) */
+  --primary-2: #EAA552;         /* Warm Gold/Amber (Gradient Accent, Secondary Accent) */
+  --primary-2-hover: #E58D25;   /* Dark Amber (Secondary Hover State) */
+  
+  /* Secondary & Soft Accent Colors */
+  --secondary: #FAE6EF;         /* Soft Blush Pink (Feature BGs, Icon Circles, Light Section BGs) */
+  --secondary-hover: #F1BBD3;   /* Medium Rose (Secondary Button Hover) */
+  --vip-rose: #C41459;          /* Deep VIP Magenta (VIP Headings & Badges) */
+  --vip-bg: #F3E2EA;            /* Soft Pink-Lavender (VIP Section Background) */
+
+  /* Neutral & Text Colors */
+  --neutral-white: #FFFFFF;     /* Pure White (Backgrounds, Text on Dark Buttons) */
+  --neutral-lightest: #F6F9FC;  /* Soft Ice Gray (Cards Container, Pill BGs) */
+  --neutral-lighter: #F2F2F2;   /* Subtle Divider Gray (Borders, Dividers) */
+  --neutral-dark: #8F9BB3;      /* Muted Gray (Taglines, Placeholders, Inactive Icons) */
+  --neutral-darkest: #303746;   /* Dark Charcoal (Main Body Text, Headings) */
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #C61162 0%, #EAA552 100%);
+}
+
+/* Custom Palette Utility Classes */
+.bg-brand-primary { background-color: var(--primary); }
+.bg-brand-primary-hover:hover { background-color: var(--primary-hover); }
+.text-brand-primary { color: var(--primary); }
+.border-brand-primary { border-color: var(--primary); }
+
+.bg-brand-secondary { background-color: var(--secondary); }
+.text-brand-secondary { color: var(--secondary); }
+
+.bg-brand-vip { background-color: var(--vip-bg); }
+.text-brand-vip { color: var(--vip-rose); }
+.border-brand-vip { border-color: var(--vip-rose); }
+
+.text-brand-charcoal { color: var(--neutral-darkest); }
+.text-brand-muted { color: var(--neutral-dark); }
+.bg-brand-ice { background-color: var(--neutral-lightest); }
+.border-brand-divider { border-color: var(--neutral-lighter); }
+
+.gradient-primary-bg {
+  background: linear-gradient(135deg, #C61162 0%, #EAA552 100%);
+}
+
+.gradient-primary-text {
+  background: linear-gradient(135deg, #C61162 0%, #EAA552 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes heart-throb {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.18);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heart-beat-subtle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.08);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-1.5deg);
+  }
+}
+
+.animate-heart-throb {
+  animation: heart-throb 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  transform-origin: center center;
+}
+
+.animate-heart-throb-hover:hover {
+  animation: heart-throb 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  transform-origin: center center;
+}
+
+.animate-heart-beat-subtle {
+  animation: heart-beat-subtle 2.2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 6s ease-in-out infinite;
+}
+
+.btn-heart-throb:hover .heart-icon,
+.btn-heart-throb:hover svg.heart-icon {
+  animation: heart-throb 0.75s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  transform-origin: center center;
+}
+
+/* Glassmorphism Classes */
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-panel-dark {
+  background: rgba(48, 55, 70, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-rose {
+  background: rgba(250, 230, 239, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(198, 17, 98, 0.2);
+}
+
+/* Hide scrollbar for clean horizontal story reels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
